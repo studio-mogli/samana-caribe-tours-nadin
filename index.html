@@ -1,0 +1,2150 @@
+<!--
+==========================================================================
+  Engineered by Studio Mogli — https://studiomogli.com
+  Client: Taxi Samana Caribe Tours Nadin (Samaná, Dominican Republic)
+==========================================================================
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Studio Mogli" />
+  <meta name="generator" content="Studio Mogli" />
+  <meta name="theme-color" content="#082922" />
+  <title>Taxi Samana Caribe Tours Nadin | Private Transfers &amp; Custom Tours in Samaná</title>
+  <meta name="description" content="5.0-star private airport transfers (AZS, SDQ, PUJ) and custom Samaná tours with Nadin. Open 24/7. Clean private Toyota Sienna, drop-off & wait beach service, direct WhatsApp booking." />
+
+  <!-- Typography: Fraunces (Optical Serif) + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: {
+              DEFAULT: '#082922',
+              dark: '#051C17',
+              accent: '#0E3D33'
+            },
+            ivory: {
+              DEFAULT: '#FDFBF7',
+              soft: '#F5F1E8',
+              border: '#E6DFD1'
+            },
+            amberGold: {
+              DEFAULT: '#E5A024',
+              rich: '#C98212'
+            },
+            wa: {
+              DEFAULT: '#16A34A',
+              hover: '#15803D'
+            }
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 14px 36px -14px rgba(8, 41, 34, 0.12)',
+            elevated: '0 26px 64px -18px rgba(5, 28, 23, 0.34)',
+            sheet: '0 28px 72px -14px rgba(5, 28, 23, 0.45)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Media protection shield */
+    .media-shield,
+    .media-shield img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Root-level portal backdrop */
+    #sm-overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(5, 28, 23, 0.64);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    #sm-overlay-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Root-level portal sheets: Mobile bottom sheet (< 768px) */
+    .sm-portal-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      transform: translateY(105%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.22s ease;
+      will-change: transform, opacity;
+    }
+
+    .sm-portal-sheet.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Desktop centered modal (>= 768px) */
+    @media (min-width: 768px) {
+      .sm-portal-sheet {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: calc(100% - 2rem);
+        max-width: 456px;
+        max-height: 88vh;
+        border-radius: 1.25rem;
+        padding-bottom: 1.5rem;
+        transform: translate(-50%, -46%) scale(0.96);
+      }
+
+      .sm-portal-sheet.is-open {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* Trigger focus & expanded styling */
+    .picker-trigger[aria-expanded="true"] {
+      border-color: #E5A024;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(229, 160, 36, 0.24);
+    }
+
+    .picker-trigger[aria-expanded="true"] .picker-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Safe-area spacing for sticky mobile dock */
+    .dock-safe {
+      padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Subtle vehicle stage crossfade */
+    .stage-fade {
+      transition: opacity 0.22s ease;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
+    }
+
+    .live-dot {
+      animation: pulseDot 2s infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-ivory text-emeraldDeep font-sans antialiased selection:bg-amberGold/30 selection:text-emeraldDeep overflow-x-hidden">
+
+  <!-- ======================================================================
+       1. Minimal Sticky Top Header (z-40)
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-7 h-[66px] sm:h-[76px] flex items-center justify-between gap-3">
+      <a href="#top" class="flex flex-col leading-none group min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold rounded-md">
+        <span class="text-white text-[11px] sm:text-[12px] font-bold tracking-[0.2em] uppercase whitespace-nowrap">SAMANÁ CARIBE TOURS</span>
+        <span class="font-serif italic text-amberGold text-[15px] sm:text-[17px] mt-0.5 whitespace-nowrap group-hover:text-white transition-colors">by Nadin</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/80" aria-label="Primary navigation">
+        <a href="#host" data-i18n="nav_host" class="hover:text-amberGold transition-colors">Meet Nadin</a>
+        <a href="#experiences" data-i18n="nav_experiences" class="hover:text-amberGold transition-colors">Samaná Tours</a>
+        <a href="#vehicle" data-i18n="nav_vehicle" class="hover:text-amberGold transition-colors">Private Sienna</a>
+        <a href="#airports" data-i18n="nav_airports" class="hover:text-amberGold transition-colors">Airports</a>
+        <a href="#stories" data-i18n="nav_stories" class="hover:text-amberGold transition-colors">Reviews (5.0★)</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Instant EN | ES Pill Toggle -->
+        <div class="inline-flex items-center bg-white/10 border border-white/15 rounded-full p-[3px]" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-lang-en" onclick="StudioMogli.setLanguage('en', true)" aria-pressed="true" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors bg-amberGold text-emeraldDeep-dark">EN</button>
+          <button type="button" id="btn-lang-es" onclick="StudioMogli.setLanguage('es', true)" aria-pressed="false" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors text-white/80 hover:text-white">ES</button>
+        </div>
+
+        <!-- Compact WhatsApp CTA -->
+        <a href="https://wa.me/18297172470" data-wa-type="general" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.97] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full shadow-lg shadow-wa/25 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="nav_whatsapp">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. Full-Bleed Postcard Hero & 2-Mode Interactive Quick Planner
+       ====================================================================== -->
+  <section id="top" class="relative z-10 overflow-hidden bg-gradient-to-br from-emeraldDeep-accent via-emeraldDeep to-emeraldDeep-dark pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24">
+    <!-- Full-Bleed Samaná Bay Backdrop (image-7.jpg) -->
+    <div class="media-shield absolute inset-0 z-0 pointer-events-none" data-media-guard aria-hidden="true">
+      <img
+        src="image-7.jpg"
+        alt="Samaná Bay turquoise coastline and hillside villas"
+        draggable="false"
+        onerror="StudioMogli.handleImgError(this)"
+        class="w-full h-full object-cover object-center opacity-55 transition-opacity duration-500"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-emeraldDeep-dark/80 via-emeraldDeep/70 to-emeraldDeep-dark/95"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(229,160,36,0.16),transparent_48%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-11 items-center">
+      <!-- Left: Editorial Hero Copy -->
+      <div class="lg:col-span-6 xl:col-span-7">
+        <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="inline-flex flex-wrap items-center gap-2 bg-emeraldDeep-dark/65 hover:bg-emeraldDeep-dark/85 border border-amberGold/50 hover:border-amberGold backdrop-blur-md rounded-full px-4 py-2 mb-5 transition">
+          <span class="text-amberGold text-sm tracking-tight" aria-hidden="true">★★★★★</span>
+          <span class="text-white text-xs sm:text-[13px] font-semibold tracking-wide" data-i18n="hero_pill">5.0 · 93 Google Reviews · Open 24/7 ↗</span>
+        </a>
+
+        <h1 class="font-serif text-white text-[34px] sm:text-[48px] lg:text-[56px] font-semibold leading-[1.09] tracking-tight mb-4" data-i18n="hero_headline">
+          Explore Samaná with a Local <span class="italic font-normal text-amberGold">You Can Trust.</span>
+        </h1>
+
+        <p class="text-white/85 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mb-6" data-i18n="hero_subheadline">
+          Private airport transfers from <strong class="text-white font-semibold">AZS, SDQ &amp; PUJ</strong> and flexible, self-paced Samaná day tours in Nadin's clean private Toyota Sienna. Better value than tour agencies—always on your schedule.
+        </p>
+
+        <div class="flex flex-wrap gap-2.5 text-xs sm:text-[13px] font-medium text-white/90">
+          <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-3.5 py-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberGold"></span>
+            <span data-i18n="hero_chip_1">Guaranteed Private Sienna</span>
+          </span>
+          <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-3.5 py-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberGold"></span>
+            <span data-i18n="hero_chip_2">Remote Beach Drop-Off &amp; Wait</span>
+          </span>
+          <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-3.5 py-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberGold"></span>
+            <span data-i18n="hero_chip_3">English &amp; Spanish</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: 2-Mode Quick Planner Card -->
+      <div class="lg:col-span-6 xl:col-span-5">
+        <div class="bg-ivory rounded-[24px] p-5 sm:p-6 border border-ivory-border shadow-elevated">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amberGold-rich" data-i18n="planner_eyebrow">Direct WhatsApp Concierge</p>
+              <h2 class="font-serif text-[22px] font-semibold text-emeraldDeep mt-0.5" data-i18n="planner_title">Plan Your Ride or Tour</h2>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emeraldDeep bg-ivory-soft border border-ivory-border px-2.5 py-1.5 rounded-full shrink-0">
+              <span class="w-2 h-2 rounded-full bg-amberGold live-dot"></span>
+              <span data-i18n="planner_live">24/7 Nadin</span>
+            </span>
+          </div>
+
+          <!-- 2-Mode Segmented Switcher -->
+          <div class="grid grid-cols-2 gap-1.5 bg-ivory-soft border border-ivory-border rounded-2xl p-1.5 mb-4" role="tablist" aria-label="Booking mode">
+            <button
+              type="button"
+              id="mode-airport"
+              role="tab"
+              aria-selected="true"
+              onclick="StudioMogli.setMode('airport')"
+              class="px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center transition bg-emeraldDeep text-white shadow-sm"
+              data-i18n="mode_airport"
+            >
+              Airport Transfer
+            </button>
+            <button
+              type="button"
+              id="mode-tour"
+              role="tab"
+              aria-selected="false"
+              onclick="StudioMogli.setMode('tour')"
+              class="px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center transition text-emeraldDeep/70 hover:text-emeraldDeep"
+              data-i18n="mode_tour"
+            >
+              Private Tour / Day
+            </button>
+          </div>
+
+          <form id="quick-planner-form" class="flex flex-col gap-3.5">
+            <!-- Route / Experience Picker Trigger -->
+            <div>
+              <span id="label-route" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldDeep/70 mb-1.5" data-i18n="field_route_airport">Select Airport Route</span>
+              <button
+                type="button"
+                id="trigger-route"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="sm-route-sheet"
+                aria-labelledby="label-route trigger-route"
+                onclick="StudioMogli.openPicker('route')"
+                class="picker-trigger w-full flex items-center justify-between gap-2.5 bg-white hover:border-amberGold border border-ivory-border rounded-2xl px-3.5 py-3 text-left transition"
+              >
+                <span class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span id="route-display-code" class="bg-emeraldDeep text-amberGold text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-lg shrink-0">AZS</span>
+                  <span id="route-display-text" class="text-sm font-semibold text-emeraldDeep truncate">Samaná El Catey (AZS) ↔ Samaná</span>
+                </span>
+                <svg class="picker-chevron w-4 h-4 text-amberGold-rich shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Guests & Optional Date Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Guests Trigger -->
+              <div>
+                <span id="label-pax" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldDeep/70 mb-1.5" data-i18n="field_pax">Guests</span>
+                <button
+                  type="button"
+                  id="trigger-pax"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="sm-pax-sheet"
+                  aria-labelledby="label-pax trigger-pax"
+                  onclick="StudioMogli.openPicker('pax')"
+                  class="picker-trigger w-full flex items-center justify-between gap-2 bg-white hover:border-amberGold border border-ivory-border rounded-2xl px-3.5 py-3 text-left transition"
+                >
+                  <span id="pax-display-text" class="text-sm font-semibold text-emeraldDeep truncate">1–2 Guests</span>
+                  <svg class="picker-chevron w-4 h-4 text-amberGold-rich shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Optional Date Trigger -->
+              <div>
+                <span id="label-date" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-emeraldDeep/70 mb-1.5" data-i18n="field_date">Date (Optional)</span>
+                <button
+                  type="button"
+                  id="trigger-date"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="sm-date-sheet"
+                  aria-labelledby="label-date trigger-date"
+                  onclick="StudioMogli.openPicker('date')"
+                  class="picker-trigger w-full flex items-center justify-between gap-2 bg-white hover:border-amberGold border border-ivory-border rounded-2xl px-3.5 py-3 text-left transition"
+                >
+                  <span id="date-display-text" class="text-sm font-medium text-emeraldDeep/55 truncate">Select date</span>
+                  <svg class="w-4 h-4 text-amberGold-rich shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Full-Width WhatsApp Booking CTA -->
+            <button type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-[15px] font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-wa/30 transition">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+              </svg>
+              <span data-i18n="planner_cta">Check Price on WhatsApp</span>
+            </button>
+
+            <p class="text-center text-xs text-emeraldDeep/60" data-i18n="planner_note">
+              Direct message to Nadin · Fast response, zero agency markups
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. "Meet Nadin" Personal Host Split Spotlight (image-10.jpg)
+       ====================================================================== -->
+  <section id="host" class="py-14 sm:py-20 lg:py-24 bg-ivory">
+    <div class="max-w-6xl mx-auto px-4 sm:px-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Asymmetric Portrait Column -->
+        <div class="lg:col-span-5 reveal">
+          <div class="media-shield relative rounded-[26px] overflow-hidden border border-ivory-border shadow-editorial aspect-[4/5] bg-gradient-to-br from-emeraldDeep-accent via-emeraldDeep to-emeraldDeep-dark" data-media-guard>
+            <img
+              src="image-10.jpg"
+              alt="Nadin, private driver and local Samaná tour host"
+              draggable="false"
+              onerror="StudioMogli.handleImgError(this)"
+              class="w-full h-full object-cover object-top transition-opacity duration-500"
+            />
+            <div class="img-fallback hidden absolute inset-0 flex-col items-center justify-center p-6 text-center pointer-events-none">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-amberGold">Samaná Native Host</span>
+              <span class="font-serif text-2xl text-white mt-1">Nadin</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep-dark/75 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Floating Portrait Tag -->
+            <div class="absolute bottom-4 left-4 right-4 bg-emeraldDeep-dark/85 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-amberGold" data-i18n="host_badge">Samaná Native · 5.0 ★ Host</p>
+                <p class="font-serif text-white text-lg font-semibold leading-tight mt-0.5">Nadin</p>
+              </div>
+              <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-amberGold/15 border border-amberGold/45 text-amberGold text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-amberGold hover:text-emeraldDeep-dark transition">
+                5.0 ★ (93)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Story Column -->
+        <div class="lg:col-span-7 reveal">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amberGold-rich" data-i18n="host_eyebrow">Your Personal Driver &amp; Local Insider</p>
+          <h2 class="font-serif text-[32px] sm:text-[42px] font-semibold text-emeraldDeep leading-[1.13] mt-2" data-i18n="host_title">
+            More Than a Taxi—Your Trusted Friend in Samaná.
+          </h2>
+          <p class="text-[15px] sm:text-[16px] text-emeraldDeep/75 leading-relaxed mt-4" data-i18n="host_p1">
+            Born and raised in Samaná, Nadin gives travelers what big tour buses and random resort taxis never can: calm, careful driving, honest local rates, and total freedom to explore at your own pace.
+          </p>
+          <p class="text-[15px] sm:text-[16px] text-emeraldDeep/75 leading-relaxed mt-3" data-i18n="host_p2">
+            Whether you need a punctual 2 AM airport pickup or a full week of beach trips, local market stops, and waterfall adventures, you deal directly with Nadin on WhatsApp from landing to departure.
+          </p>
+
+          <!-- 3 Core Trust Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-7">
+            <div class="bg-ivory-soft border border-ivory-border rounded-2xl p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-amberGold-rich" data-i18n="host_pillar_1_tag">Safety First</p>
+              <p class="text-sm font-bold text-emeraldDeep mt-1" data-i18n="host_pillar_1_title">Careful, Balanced Driving</p>
+              <p class="text-xs text-emeraldDeep/70 mt-1 leading-relaxed" data-i18n="host_pillar_1_desc">Smooth, unhurried driving trusted by families &amp; solo guests.</p>
+            </div>
+
+            <div class="bg-ivory-soft border border-ivory-border rounded-2xl p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-amberGold-rich" data-i18n="host_pillar_2_tag">Direct Value</p>
+              <p class="text-sm font-bold text-emeraldDeep mt-1" data-i18n="host_pillar_2_title">Beats Tour Agencies</p>
+              <p class="text-xs text-emeraldDeep/70 mt-1 leading-relaxed" data-i18n="host_pillar_2_desc">Private car tours for less than commercial group excursions.</p>
+            </div>
+
+            <div class="bg-ivory-soft border border-ivory-border rounded-2xl p-4">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-amberGold-rich" data-i18n="host_pillar_3_tag">Bilingual</p>
+              <p class="text-sm font-bold text-emeraldDeep mt-1" data-i18n="host_pillar_3_title">English &amp; Spanish</p>
+              <p class="text-xs text-emeraldDeep/70 mt-1 leading-relaxed" data-i18n="host_pillar_3_desc">Fast WhatsApp replies and effortless trip coordination.</p>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <a href="https://wa.me/18297172470" data-wa-type="host" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-sm sm:text-[15px] font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-wa/25 transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+              </svg>
+              <span data-i18n="host_cta">Message Nadin Directly</span>
+            </a>
+            <span class="text-xs font-semibold text-emeraldDeep/65" data-i18n="host_phone_note">WhatsApp &amp; Phone: +1 (829) 717-2470</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. Samaná Experiences Bento Photo Grid (image-13, image-9, image-12, image-6)
+       ====================================================================== -->
+  <section id="experiences" class="py-14 sm:py-20 lg:py-24 bg-ivory-soft border-y border-ivory-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amberGold-rich" data-i18n="exp_eyebrow">Photo-First Private Excursions</p>
+          <h2 class="font-serif text-[32px] sm:text-[42px] font-semibold text-emeraldDeep leading-[1.12] mt-2" data-i18n="exp_title">
+            Private Samaná Tours, On Your Clock.
+          </h2>
+          <p class="text-[15px] text-emeraldDeep/75 mt-3 leading-relaxed" data-i18n="exp_subtitle">
+            Tap any Samaná experience below to plan a custom route with Nadin—no crowded schedules, no tourist traps, just real places and total flexibility.
+          </p>
+        </div>
+        <span class="self-start md:self-auto inline-flex items-center gap-2 bg-white border border-ivory-border text-emeraldDeep text-xs font-bold px-4 py-2 rounded-full" data-i18n="exp_badge">
+          <span class="w-2 h-2 rounded-full bg-amberGold"></span>
+          100% Private Car &amp; Driver
+        </span>
+      </div>
+
+      <!-- Asymmetric 12-Column Bento Photo Grid (7+5 / 5+7) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Bento Card 1 (7 cols): Custom Samaná Day Tours (image-13.jpg) -->
+        <article class="reveal lg:col-span-7 group relative rounded-[24px] overflow-hidden min-h-[340px] sm:min-h-[380px] flex flex-col justify-end p-6 sm:p-7 bg-gradient-to-br from-emeraldDeep-accent via-emeraldDeep to-emeraldDeep-dark shadow-editorial border border-emeraldDeep/10">
+          <div class="media-shield absolute inset-0 z-0" data-media-guard>
+            <img
+              src="image-13.jpg"
+              alt="Emerald lagoon and jungle hillside in Samaná"
+              draggable="false"
+              onerror="StudioMogli.handleImgError(this)"
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep-dark/95 via-emeraldDeep-dark/45 to-emeraldDeep-dark/15"></div>
+          </div>
+
+          <div class="relative z-10 max-w-xl">
+            <span class="inline-block bg-amberGold text-emeraldDeep-dark text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full mb-3" data-i18n="bento1_tag">Custom Multi-Stop Day</span>
+            <h3 class="font-serif text-white text-[26px] sm:text-[30px] font-semibold leading-tight" data-i18n="bento1_title">Custom Samaná Day Tours</h3>
+            <p class="text-white/85 text-sm leading-relaxed mt-2" data-i18n="bento1_desc">
+              Salto El Limón waterfall, Cayo Levantado boat access, Las Terrenas beaches, and scenic viewpoints—tailored to your pace for less than commercial tour agencies.
+            </p>
+            <a href="https://wa.me/18297172470" data-wa-type="experience" data-wa-key="daytour" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md shadow-wa/25 transition">
+              <span data-i18n="bento_cta">Plan This on WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Bento Card 2 (5 cols): Remote Beach Drop-Off & Wait (image-9.jpg) -->
+        <article class="reveal lg:col-span-5 group relative rounded-[24px] overflow-hidden min-h-[340px] sm:min-h-[380px] flex flex-col justify-end p-6 sm:p-7 bg-gradient-to-br from-emeraldDeep-accent via-emeraldDeep to-emeraldDeep-dark shadow-editorial border-2 border-amberGold/70">
+          <div class="media-shield absolute inset-0 z-0" data-media-guard>
+            <img
+              src="image-9.jpg"
+              alt="Leaning palm trees on quiet white sand beach in Samaná"
+              draggable="false"
+              onerror="StudioMogli.handleImgError(this)"
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep-dark/95 via-emeraldDeep-dark/55 to-emeraldDeep-dark/20"></div>
+          </div>
+
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 bg-amberGold text-emeraldDeep-dark text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full mb-3" data-i18n="bento2_tag">★ Signature Service · Zero Cell Signal?</span>
+            <h3 class="font-serif text-white text-[25px] sm:text-[28px] font-semibold leading-tight" data-i18n="bento2_title">Remote Beach Drop-Off &amp; Wait</h3>
+            <p class="text-white/90 text-sm leading-relaxed mt-2" data-i18n="bento2_desc">
+              Visiting secluded beaches with weak cell reception? Nadin drops you off, waits patiently until you finish swimming or dining, and drives you safely back to your hotel.
+            </p>
+            <a href="https://wa.me/18297172470" data-wa-type="experience" data-wa-key="dropoff" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md shadow-wa/25 transition">
+              <span data-i18n="bento2_cta">Book Drop-Off &amp; Wait</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Bento Card 3 (5 cols): Las Galeras & Hidden Coves (image-12.jpg) -->
+        <article class="reveal lg:col-span-5 group relative rounded-[24px] overflow-hidden min-h-[320px] sm:min-h-[350px] flex flex-col justify-end p-6 sm:p-7 bg-gradient-to-br from-emeraldDeep-accent via-emeraldDeep to-emeraldDeep-dark shadow-editorial border border-emeraldDeep/10">
+          <div class="media-shield absolute inset-0 z-0" data-media-guard>
+            <img
+              src="image-12.jpg"
+              alt="Turquoise cove framed by tropical coastal trees"
+              draggable="false"
+              onerror="StudioMogli.handleImgError(this)"
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep-dark/95 via-emeraldDeep-dark/45 to-emeraldDeep-dark/15"></div>
+          </div>
+
+          <div class="relative z-10">
+            <span class="inline-block bg-white/15 backdrop-blur-md border border-white/25 text-amberGold text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full mb-3" data-i18n="bento3_tag">Peninsula Escape</span>
+            <h3 class="font-serif text-white text-[25px] sm:text-[28px] font-semibold leading-tight" data-i18n="bento3_title">Las Galeras &amp; Hidden Coves</h3>
+            <p class="text-white/85 text-sm leading-relaxed mt-2" data-i18n="bento3_desc">
+              Effortless private rides to Playa Rincón, Playa Frontón access, Las Galeras, and Las Terrenas without worrying about mountain roads or parking.
+            </p>
+            <a href="https://wa.me/18297172470" data-wa-type="experience" data-wa-key="galeras" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md shadow-wa/25 transition">
+              <span data-i18n="bento_cta">Plan This on WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Bento Card 4 (7 cols): Authentic Local Stops (image-6.jpg) -->
+        <article class="reveal lg:col-span-7 group relative rounded-[24px] overflow-hidden min-h-[320px] sm:min-h-[350px] flex flex-col justify-end p-6 sm:p-7 bg-gradient-to-br from-emeraldDeep-accent via-emeraldDeep to-emeraldDeep-dark shadow-editorial border border-emeraldDeep/10">
+          <div class="media-shield absolute inset-0 z-0" data-media-guard>
+            <img
+              src="image-6.jpg"
+              alt="Tall coconut palms along quiet Samaná shoreline"
+              draggable="false"
+              onerror="StudioMogli.handleImgError(this)"
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep-dark/95 via-emeraldDeep-dark/50 to-emeraldDeep-dark/15"></div>
+          </div>
+
+          <div class="relative z-10 max-w-xl">
+            <span class="inline-block bg-white/15 backdrop-blur-md border border-white/25 text-amberGold text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full mb-3" data-i18n="bento4_tag">Local Concierge &amp; Markets</span>
+            <h3 class="font-serif text-white text-[26px] sm:text-[30px] font-semibold leading-tight" data-i18n="bento4_title">Dominican Coffee, Honey, Cocoa &amp; Local Stops</h3>
+            <p class="text-white/85 text-sm leading-relaxed mt-2" data-i18n="bento4_desc">
+              Taste real Samaná beyond resort walls—authentic organic coffee, honey, and cocoa farms, local restaurants, public markets, and quick supermarket runs.
+            </p>
+            <a href="https://wa.me/18297172470" data-wa-type="experience" data-wa-key="local" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md shadow-wa/25 transition">
+              <span data-i18n="bento_cta">Plan This on WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. "Your Private Vehicle" Interactive 4-Angle Showcase (image-3, 14, 1, 2)
+       ====================================================================== -->
+  <section id="vehicle" class="py-14 sm:py-20 lg:py-24 bg-ivory">
+    <div class="max-w-6xl mx-auto px-4 sm:px-7">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9 reveal">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amberGold-rich" data-i18n="veh_eyebrow">Your Private Vehicle</p>
+          <h2 class="font-serif text-[32px] sm:text-[42px] font-semibold text-emeraldDeep leading-[1.12] mt-2" data-i18n="veh_title">
+            Guaranteed Private Toyota Sienna — Never a Shared Bus or Random Taxi.
+          </h2>
+        </div>
+        <a href="https://wa.me/18297172470" data-wa-type="vehicle" target="_blank" rel="noopener noreferrer" class="self-start lg:self-auto inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-md shadow-wa/25 transition shrink-0">
+          <span data-i18n="veh_cta">Reserve Nadin's Sienna</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
+        <!-- Interactive Main Photo Stage -->
+        <div class="lg:col-span-8">
+          <div class="media-shield relative rounded-[24px] overflow-hidden border border-ivory-border shadow-editorial aspect-[16/10] bg-gradient-to-br from-emeraldDeep-accent via-emeraldDeep to-emeraldDeep-dark" data-media-guard>
+            <img
+              id="vehicle-stage-img"
+              src="image-3.jpg"
+              alt="Nadin's dark grey Toyota Sienna minivan"
+              draggable="false"
+              onerror="StudioMogli.handleImgError(this)"
+              class="stage-fade w-full h-full object-cover object-center"
+            />
+            <div class="img-fallback hidden absolute inset-0 flex-col items-center justify-center p-6 text-center pointer-events-none">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-amberGold">Private Toyota Sienna</span>
+              <span id="vehicle-fallback-label" class="font-serif text-xl text-white mt-1">Side Profile</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep-dark/85 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Dynamic Stage Caption -->
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+              <div>
+                <span id="vehicle-stage-badge" class="inline-block bg-amberGold text-emeraldDeep-dark text-[10px] font-bold uppercase tracking-[0.15em] px-2.5 py-1 rounded-full mb-1.5">Angle 01 / 04</span>
+                <p id="vehicle-stage-caption" class="text-white text-sm sm:text-base font-semibold leading-snug">Full side profile — dark grey private Toyota Sienna under Samaná palms.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Clickable Thumbnail Selector Tabs -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3" role="tablist" aria-label="Vehicle photo gallery">
+          <button
+            type="button"
+            data-veh-tab="0"
+            role="tab"
+            aria-selected="true"
+            onclick="StudioMogli.selectVehiclePhoto(0)"
+            class="veh-tab flex items-center gap-3 p-2.5 rounded-2xl border-2 border-amberGold bg-white shadow-sm text-left transition"
+          >
+            <div class="media-shield w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-emeraldDeep-accent to-emeraldDeep-dark" data-media-guard>
+              <img src="image-3.jpg" alt="Side View" draggable="false" onerror="StudioMogli.handleImgError(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amberGold-rich">01</p>
+              <p class="text-xs sm:text-sm font-bold text-emeraldDeep truncate" data-i18n="veh_tab_0">Side View</p>
+              <p class="text-[11px] text-emeraldDeep/60 truncate hidden sm:block" data-i18n="veh_tab_0_sub">Private Sienna Profile</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-veh-tab="1"
+            role="tab"
+            aria-selected="false"
+            onclick="StudioMogli.selectVehiclePhoto(1)"
+            class="veh-tab flex items-center gap-3 p-2.5 rounded-2xl border border-ivory-border bg-ivory-soft hover:bg-white text-left transition"
+          >
+            <div class="media-shield w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-emeraldDeep-accent to-emeraldDeep-dark" data-media-guard>
+              <img src="image-14.jpg" alt="Easy Entry" draggable="false" onerror="StudioMogli.handleImgError(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amberGold-rich">02</p>
+              <p class="text-xs sm:text-sm font-bold text-emeraldDeep truncate" data-i18n="veh_tab_1">Easy Entry</p>
+              <p class="text-[11px] text-emeraldDeep/60 truncate hidden sm:block" data-i18n="veh_tab_1_sub">Wide Sliding Door</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-veh-tab="2"
+            role="tab"
+            aria-selected="false"
+            onclick="StudioMogli.selectVehiclePhoto(2)"
+            class="veh-tab flex items-center gap-3 p-2.5 rounded-2xl border border-ivory-border bg-ivory-soft hover:bg-white text-left transition"
+          >
+            <div class="media-shield w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-emeraldDeep-accent to-emeraldDeep-dark" data-media-guard>
+              <img src="image-1.jpg" alt="Resort Pickup" draggable="false" onerror="StudioMogli.handleImgError(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amberGold-rich">03</p>
+              <p class="text-xs sm:text-sm font-bold text-emeraldDeep truncate" data-i18n="veh_tab_2">Resort Pickup</p>
+              <p class="text-[11px] text-emeraldDeep/60 truncate hidden sm:block" data-i18n="veh_tab_2_sub">Lobby &amp; Hotel Access</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-veh-tab="3"
+            role="tab"
+            aria-selected="false"
+            onclick="StudioMogli.selectVehiclePhoto(3)"
+            class="veh-tab flex items-center gap-3 p-2.5 rounded-2xl border border-ivory-border bg-ivory-soft hover:bg-white text-left transition"
+          >
+            <div class="media-shield w-16 h-12 sm:w-20 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-emeraldDeep-accent to-emeraldDeep-dark" data-media-guard>
+              <img src="image-2.jpg" alt="Luggage Space" draggable="false" onerror="StudioMogli.handleImgError(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amberGold-rich">04</p>
+              <p class="text-xs sm:text-sm font-bold text-emeraldDeep truncate" data-i18n="veh_tab_3">Luggage Space</p>
+              <p class="text-[11px] text-emeraldDeep/60 truncate hidden sm:block" data-i18n="veh_tab_3_sub">Deep Rear Trunk</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Item Comfort Spec Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6 reveal">
+        <div class="bg-ivory-soft border border-ivory-border rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-amberGold flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12h18M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3"/></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-emeraldDeep" data-i18n="spec_1_title">Dual-Zone Cold A/C</p>
+            <p class="text-[11px] text-emeraldDeep/65" data-i18n="spec_1_sub">Front &amp; rear vents</p>
+          </div>
+        </div>
+
+        <div class="bg-ivory-soft border border-ivory-border rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-amberGold flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-emeraldDeep" data-i18n="spec_2_title">Tinted Privacy Glass</p>
+            <p class="text-[11px] text-emeraldDeep/65" data-i18n="spec_2_sub">Cool shade in tropical sun</p>
+          </div>
+        </div>
+
+        <div class="bg-ivory-soft border border-ivory-border rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-amberGold flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-emeraldDeep" data-i18n="spec_3_title">Wide Sliding Entry</p>
+            <p class="text-[11px] text-emeraldDeep/65" data-i18n="spec_3_sub">Easy for families &amp; seniors</p>
+          </div>
+        </div>
+
+        <div class="bg-ivory-soft border border-ivory-border rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-amberGold flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-emeraldDeep" data-i18n="spec_4_title">Generous Luggage Room</p>
+            <p class="text-[11px] text-emeraldDeep/65" data-i18n="spec_4_sub">Fits airport bags &amp; gear</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. Compact 3-Airport Transfer Strip (Deep Jungle Emerald Band)
+       ====================================================================== -->
+  <section id="airports" class="py-14 sm:py-20 bg-emeraldDeep text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(229,160,36,0.12),transparent_52%)] pointer-events-none" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 reveal">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amberGold" data-i18n="air_eyebrow">24/7 Private Airport Transfers</p>
+          <h2 class="font-serif text-[30px] sm:text-[40px] font-semibold text-white leading-tight mt-2" data-i18n="air_title">
+            Door-to-Door Pickups Across the Dominican Republic.
+          </h2>
+        </div>
+        <p class="text-sm text-white/75 max-w-sm" data-i18n="air_note">
+          Nadin tracks your arrival and meets you outside the terminal—straight to your hotel or villa in Samaná, Las Terrenas, or Las Galeras.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- AZS -->
+        <article class="reveal bg-emeraldDeep-accent/70 border border-white/12 hover:border-amberGold/70 rounded-[22px] p-6 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-amberGold text-emeraldDeep-dark text-xs font-bold tracking-[0.16em] px-3 py-1 rounded-full">AZS</span>
+              <span class="text-xs font-semibold text-white/80 bg-white/10 px-3 py-1 rounded-full" data-i18n="air_azs_time">~45 min</span>
+            </div>
+            <h3 class="font-serif text-[22px] font-semibold text-white leading-snug" data-i18n="air_azs_title">Samaná El Catey International</h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed" data-i18n="air_azs_desc">
+              Fastest direct arrival to Samaná, Las Terrenas, and Las Galeras—step straight into cold A/C.
+            </p>
+          </div>
+          <a href="https://wa.me/18297172470" data-wa-type="airport" data-wa-key="azs" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-sm font-bold py-3 px-4 rounded-xl transition">
+            <span data-i18n="air_cta">Quote AZS on WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- SDQ -->
+        <article class="reveal bg-emeraldDeep-accent/85 border-2 border-amberGold/75 rounded-[22px] p-6 flex flex-col justify-between shadow-elevated transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-amberGold text-emeraldDeep-dark text-xs font-bold tracking-[0.16em] px-3 py-1 rounded-full">SDQ</span>
+              <span class="text-xs font-semibold text-white/85 bg-white/10 px-3 py-1 rounded-full" data-i18n="air_sdq_time">~2h 15m</span>
+            </div>
+            <h3 class="font-serif text-[22px] font-semibold text-white leading-snug" data-i18n="air_sdq_title">Santo Domingo Las Américas</h3>
+            <p class="text-sm text-white/80 mt-2 leading-relaxed" data-i18n="air_sdq_desc">
+              Our most popular highway route—smooth, unhurried private drive with optional coffee or grocery stops.
+            </p>
+          </div>
+          <a href="https://wa.me/18297172470" data-wa-type="airport" data-wa-key="sdq" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-sm font-bold py-3 px-4 rounded-xl transition">
+            <span data-i18n="air_cta_sdq">Quote SDQ on WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- PUJ -->
+        <article class="reveal bg-emeraldDeep-accent/70 border border-white/12 hover:border-amberGold/70 rounded-[22px] p-6 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-amberGold text-emeraldDeep-dark text-xs font-bold tracking-[0.16em] px-3 py-1 rounded-full">PUJ</span>
+              <span class="text-xs font-semibold text-white/80 bg-white/10 px-3 py-1 rounded-full" data-i18n="air_puj_time">~3h 45m</span>
+            </div>
+            <h3 class="font-serif text-[22px] font-semibold text-white leading-snug" data-i18n="air_puj_title">Punta Cana International</h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed" data-i18n="air_puj_desc">
+              Private cross-island comfort in a spacious Sienna—no transfers, no waiting on shared shuttles.
+            </p>
+          </div>
+          <a href="https://wa.me/18297172470" data-wa-type="airport" data-wa-key="puj" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-sm font-bold py-3 px-4 rounded-xl transition">
+            <span data-i18n="air_cta_puj">Quote PUJ on WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. Real Traveler Stories (4 Verified Review Theme Cards)
+       ====================================================================== -->
+  <section id="stories" class="py-14 sm:py-20 lg:py-24 bg-ivory">
+    <div class="max-w-6xl mx-auto px-4 sm:px-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amberGold-rich hover:text-emeraldDeep transition">
+            <span class="text-amberGold text-sm">★★★★★</span>
+            <span data-i18n="stories_eyebrow">5.0 ★ · 93 Google Reviews ↗</span>
+          </a>
+          <h2 class="font-serif text-[32px] sm:text-[42px] font-semibold text-emeraldDeep leading-[1.12] mt-2" data-i18n="stories_title">
+            Why Guests Book Nadin for Their Entire Vacation.
+          </h2>
+        </div>
+
+        <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto inline-flex items-center gap-2 bg-ivory-soft hover:bg-emeraldDeep hover:text-white border border-ivory-border text-emeraldDeep text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full transition" data-i18n="stories_link">
+          Read All 93 Reviews on Google Maps ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Story 1: Larisa, Gloria & Tom (Canada) -->
+        <article class="reveal bg-white border border-ivory-border rounded-[22px] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-amberGold text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-amberGold-rich bg-ivory-soft border border-ivory-border px-3 py-1 rounded-full" data-i18n="rev1_tag">Local Insider &amp; Fair Value</span>
+            </div>
+            <blockquote class="font-serif text-[18px] sm:text-[19px] leading-relaxed text-emeraldDeep" data-i18n="rev1_text">
+              "Nadin is warm, funny, and knows every hidden gem in Samaná. He took us to incredible local restaurants, public markets, and introduced us to authentic local treats—all at very reasonable prices."
+            </blockquote>
+          </div>
+          <div class="mt-5 pt-4 border-t border-ivory-border flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-emeraldDeep">Larisa, Gloria &amp; Tom</p>
+              <p class="text-xs text-emeraldDeep/60" data-i18n="rev1_loc">Canada · Google Review</p>
+            </div>
+            <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amberGold-rich hover:text-emeraldDeep transition" data-i18n="rev_verify">Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- Story 2: Prince (New York) -->
+        <article class="reveal bg-white border border-ivory-border rounded-[22px] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-amberGold text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-amberGold-rich bg-ivory-soft border border-ivory-border px-3 py-1 rounded-full" data-i18n="rev2_tag">Safer &amp; Better Than Agencies</span>
+            </div>
+            <blockquote class="font-serif text-[18px] sm:text-[19px] leading-relaxed text-emeraldDeep" data-i18n="rev2_text">
+              "Careful, balanced driving that immediately put us at ease. He stopped for authentic Dominican coffee, honey, and cocoa along the way—and his private car tours cost less than the big tour agencies."
+            </blockquote>
+          </div>
+          <div class="mt-5 pt-4 border-t border-ivory-border flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-emeraldDeep">Prince</p>
+              <p class="text-xs text-emeraldDeep/60" data-i18n="rev2_loc">New York · Google Review</p>
+            </div>
+            <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amberGold-rich hover:text-emeraldDeep transition" data-i18n="rev_verify">Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- Story 3: Verified Vacation Guest -->
+        <article class="reveal bg-white border border-ivory-border rounded-[22px] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-amberGold text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-amberGold-rich bg-ivory-soft border border-ivory-border px-3 py-1 rounded-full" data-i18n="rev3_tag">Drop-Off &amp; Wait Service</span>
+            </div>
+            <blockquote class="font-serif text-[18px] sm:text-[19px] leading-relaxed text-emeraldDeep" data-i18n="rev3_text">
+              "Super fast on WhatsApp every time we needed a pickup. When we visited remote beaches with no cell reception, Nadin dropped us off, waited until we were ready, and drove us straight back to our hotel."
+            </blockquote>
+          </div>
+          <div class="mt-5 pt-4 border-t border-ivory-border flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-emeraldDeep" data-i18n="rev3_name">Verified Vacation Guest</p>
+              <p class="text-xs text-emeraldDeep/60" data-i18n="rev_google">Google Review · 5.0 ★</p>
+            </div>
+            <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amberGold-rich hover:text-emeraldDeep transition" data-i18n="rev_verify">Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- Story 4: Extended-Stay Samaná Guests -->
+        <article class="reveal bg-white border border-ivory-border rounded-[22px] p-6 sm:p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-amberGold text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-amberGold-rich bg-ivory-soft border border-ivory-border px-3 py-1 rounded-full" data-i18n="rev4_tag">Month-Long Repeat Guests</span>
+            </div>
+            <blockquote class="font-serif text-[18px] sm:text-[19px] leading-relaxed text-emeraldDeep" data-i18n="rev4_text">
+              "We hired Nadin repeatedly over an entire month for Las Galeras, Las Terrenas, Cascada Limón, and back to Santo Domingo. Spacious, spotless vehicle, strong English, and true Samaná hospitality."
+            </blockquote>
+          </div>
+          <div class="mt-5 pt-4 border-t border-ivory-border flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-emeraldDeep" data-i18n="rev4_name">Extended-Stay Samaná Guests</p>
+              <p class="text-xs text-emeraldDeep/60" data-i18n="rev_google">Google Review · 5.0 ★</p>
+            </div>
+            <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amberGold-rich hover:text-emeraldDeep transition" data-i18n="rev_verify">Google Maps ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       8. Deep Jungle Emerald Footer & Studio Mogli Stamp
+       ====================================================================== -->
+  <footer class="bg-emeraldDeep-dark text-white pt-14 pb-28 md:pt-18 md:pb-12 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 pb-10 border-b border-white/10">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-white">SAMANÁ CARIBE TOURS</p>
+          <p class="font-serif italic text-[24px] text-amberGold mt-0.5">by Nadin</p>
+          <p class="text-sm text-white/75 leading-relaxed mt-3.5" data-i18n="footer_about">
+            Private airport transfers (AZS, SDQ, PUJ), custom Samaná excursions, and dedicated drop-off &amp; wait beach service in a clean private Toyota Sienna.
+          </p>
+
+          <div class="mt-5 space-y-3 text-sm text-white/90">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-amberGold mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+              <span>Av. Circunvalación, Samaná 32000, Dominican Republic (6M36+8R2)</span>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-wa mt-1 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2z"/>
+              </svg>
+              <a href="tel:+18297172470" class="font-bold hover:text-amberGold transition">+1 (829) 717-2470</a>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-amberGold mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span data-i18n="footer_hours">Open 24/7 (Monday–Sunday) · Direct WhatsApp Dispatch</span>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="https://wa.me/18297172470" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold px-5 py-3 rounded-xl transition" data-i18n="footer_wa_cta">
+              WhatsApp Nadin →
+            </a>
+            <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-amberGold text-sm font-semibold px-4 py-3 rounded-xl transition" data-i18n="footer_maps_cta">
+              Google Maps (5.0 ★) ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="w-full h-[270px] sm:h-[310px] rounded-[22px] overflow-hidden border border-white/15 bg-emeraldDeep shadow-elevated">
+            <iframe
+              title="Taxi Samana Caribe Tours Nadin Location Map"
+              src="https://maps.google.com/maps?q=Av.%20Circunvalaci%C3%B3n%2C%20Saman%C3%A1%2032000%2C%20Dominican%20Republic&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full border-0 block"
+            ></iframe>
+          </div>
+          <div class="flex items-center justify-between gap-3 mt-3 text-xs text-white/60">
+            <span data-i18n="footer_map_label">Samaná Base · Serving the Entire Peninsula</span>
+            <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="text-amberGold font-semibold hover:underline" data-i18n="footer_open_maps">Open Google Listing ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3.5 text-xs text-white/65 text-center sm:text-left">
+        <p>© <span id="year"></span> Taxi Samana Caribe Tours Nadin. <span data-i18n="footer_rights">All rights reserved.</span></p>
+
+        <a href="https://studiomogli.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-amberGold/55 text-white/80 hover:text-white transition">
+          <span data-i18n="credit_prefix">Crafted by</span>
+          <span class="text-amberGold font-bold tracking-wide">Studio Mogli</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Mobile Sticky WhatsApp Dock (md:hidden, z-40)
+       ====================================================================== -->
+  <div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-emeraldDeep-dark/95 backdrop-blur-md border-t border-white/15 px-4 pt-2.5 dock-safe shadow-[0_-10px_28px_rgba(0,0,0,0.28)]">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <a href="https://maps.app.goo.gl/yjVVcEeAEWgZJNNNA" target="_blank" rel="noopener noreferrer" class="flex flex-col shrink-0">
+        <span class="text-white text-sm font-bold inline-flex items-center gap-1">5.0 <span class="text-amberGold">★</span></span>
+        <span class="text-[11px] text-white/75" data-i18n="dock_sub">24/7 Nadin</span>
+      </a>
+
+      <a href="https://wa.me/18297172470" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-sm font-bold py-3 px-4 rounded-xl shadow-lg shadow-wa/30 transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+        </svg>
+        <span data-i18n="dock_cta">WhatsApp Nadin</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ROOT-LEVEL PORTAL OVERLAYS (Immediate Children of <body> — z-900 / z-1000)
+       ====================================================================== -->
+  <div id="sm-overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Route / Experience Picker Portal Sheet -->
+  <div id="sm-route-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-route" class="sm-portal-sheet bg-ivory border-t md:border border-ivory-border shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-ivory-border mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-ivory-border">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-amberGold-rich" data-i18n="planner_eyebrow">Direct WhatsApp Concierge</p>
+        <h3 id="sheet-title-route" class="font-serif text-xl font-semibold text-emeraldDeep mt-0.5">Select Route</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-ivory-soft hover:bg-ivory-border text-emeraldDeep inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="route-options" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Guests Picker Portal Sheet -->
+  <div id="sm-pax-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-pax" class="sm-portal-sheet bg-ivory border-t md:border border-ivory-border shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-ivory-border mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-ivory-border">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-amberGold-rich" data-i18n="planner_eyebrow">Direct WhatsApp Concierge</p>
+        <h3 id="sheet-title-pax" class="font-serif text-xl font-semibold text-emeraldDeep mt-0.5" data-i18n="field_pax">Guests</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-ivory-soft hover:bg-ivory-border text-emeraldDeep inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="pax-options" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Local-Timezone Mini Calendar Portal Sheet -->
+  <div id="sm-date-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-date" class="sm-portal-sheet bg-ivory border-t md:border border-ivory-border shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-ivory-border mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-ivory-border">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-amberGold-rich" data-i18n="planner_eyebrow">Direct WhatsApp Concierge</p>
+        <h3 id="sheet-title-date" class="font-serif text-xl font-semibold text-emeraldDeep mt-0.5" data-i18n="field_date">Date (Optional)</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-ivory-soft hover:bg-ivory-border text-emeraldDeep inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between mb-3.5">
+      <button type="button" id="cal-prev" onclick="StudioMogli.changeCalendarMonth(-1)" aria-label="Previous month" class="w-9 h-9 rounded-xl bg-white border border-ivory-border hover:border-amberGold disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center text-emeraldDeep transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <span id="cal-month-label" class="font-serif text-lg font-semibold text-emeraldDeep capitalize"></span>
+      <button type="button" id="cal-next" onclick="StudioMogli.changeCalendarMonth(1)" aria-label="Next month" class="w-9 h-9 rounded-xl bg-white border border-ivory-border hover:border-amberGold inline-flex items-center justify-center text-emeraldDeep transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+    </div>
+
+    <div id="cal-weekdays" class="grid grid-cols-7 gap-1.5 mb-2"></div>
+    <div id="cal-days" class="grid grid-cols-7 gap-1.5"></div>
+
+    <div class="flex items-center justify-between gap-3 mt-4 pt-3.5 border-t border-ivory-border">
+      <button type="button" onclick="StudioMogli.clearSelectedDate()" data-i18n="cal_clear" class="text-xs font-semibold text-emeraldDeep/65 hover:text-emeraldDeep hover:bg-ivory-soft px-3.5 py-2 rounded-xl transition">Clear</button>
+      <button type="button" onclick="StudioMogli.selectTodayDate()" data-i18n="cal_today" class="text-xs font-bold text-emeraldDeep-dark bg-amberGold hover:opacity-90 px-4 py-2 rounded-xl shadow-sm transition">Today</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Studio Mogli V4 Application Runtime
+       ====================================================================== -->
+  <script>
+    window.StudioMogli = (function () {
+      'use strict';
+
+      try {
+        console.log(
+          '%c STUDIO MOGLI %c Taxi Samana Caribe Tours Nadin — https://studiomogli.com ',
+          'background:#082922;color:#E5A024;font-weight:700;padding:4px 8px;border-radius:4px 0 0 4px;',
+          'background:#FDFBF7;color:#082922;padding:4px 8px;border:1px solid #E6DFD1;border-radius:0 4px 4px 0;'
+        );
+      } catch (_) {}
+
+      const WHATSAPP_BASE = 'https://wa.me/18297172470';
+      const STORAGE_KEY = 'lt_nadin_lang';
+
+      const SPANISH_TIMEZONES = new Set([
+        'America/Santo_Domingo', 'America/Mexico_City', 'Europe/Madrid',
+        'America/Bogota', 'America/Lima', 'America/Santiago',
+        'America/Argentina/Buenos_Aires', 'America/Caracas', 'America/Guatemala',
+        'America/Tegucigalpa', 'America/Managua', 'America/Costa_Rica',
+        'America/Panama', 'America/Havana', 'America/Puerto_Rico',
+        'America/Guayaquil', 'America/La_Paz', 'America/Asuncion',
+        'America/Montevideo', 'America/El_Salvador', 'Atlantic/Canary'
+      ]);
+
+      /* Application State */
+      let currentLang = 'en';
+      let currentMode = 'airport';
+      let activePicker = null;
+      let selectedItemByMode = {
+        airport: 'azs',
+        tour: 'limon'
+      };
+      let selectedPax = '1-2';
+      let selectedDate = null;
+      let activeVehicleIndex = 0;
+
+      /* Strict local-timezone midnight */
+      const todayLocal = (function () {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      })();
+      let calViewYear = todayLocal.getFullYear();
+      let calViewMonth = todayLocal.getMonth();
+
+      /* Mode-Dependent Route & Experience Catalog */
+      const MODE_OPTIONS = {
+        airport: [
+          {
+            id: 'azs',
+            code: 'AZS',
+            en: { label: 'Samaná El Catey (AZS) ↔ Samaná', meta: '~45 min · Closest airport', full: 'Samaná El Catey Airport (AZS) ↔ Samaná' },
+            es: { label: 'Samaná El Catey (AZS) ↔ Samaná', meta: '~45 min · Aeropuerto más cercano', full: 'Aeropuerto Samaná El Catey (AZS) ↔ Samaná' }
+          },
+          {
+            id: 'sdq',
+            code: 'SDQ',
+            en: { label: 'Santo Domingo (SDQ) ↔ Samaná', meta: '~2h 15m · Direct highway comfort', full: 'Santo Domingo Las Américas Airport (SDQ) ↔ Samaná' },
+            es: { label: 'Santo Domingo (SDQ) ↔ Samaná', meta: '~2h 15m · Autopista directa', full: 'Aeropuerto Santo Domingo Las Américas (SDQ) ↔ Samaná' }
+          },
+          {
+            id: 'puj',
+            code: 'PUJ',
+            en: { label: 'Punta Cana (PUJ) ↔ Samaná', meta: '~3h 45m · Private cross-island ride', full: 'Punta Cana International Airport (PUJ) ↔ Samaná' },
+            es: { label: 'Punta Cana (PUJ) ↔ Samaná', meta: '~3h 45m · Traslado privado directo', full: 'Aeropuerto Punta Cana (PUJ) ↔ Samaná' }
+          },
+          {
+            id: 'peninsula',
+            code: 'SAM',
+            en: { label: 'Las Terrenas / Las Galeras Transfer', meta: 'Hotel, villa & peninsula rides', full: 'Samaná ↔ Las Terrenas / Las Galeras Transfer' },
+            es: { label: 'Traslado Las Terrenas / Las Galeras', meta: 'Hoteles, villas y toda la península', full: 'Traslado Samaná ↔ Las Terrenas / Las Galeras' }
+          }
+        ],
+        tour: [
+          {
+            id: 'limon',
+            code: 'TOUR',
+            en: { label: 'Salto El Limón & Local Stops', meta: 'Waterfall adventure + authentic stops', full: 'Private Tour: Salto El Limón & Local Stops' },
+            es: { label: 'Salto El Limón y Paradas Locales', meta: 'Cascada + paradas auténticas', full: 'Tour Privado: Salto El Limón y Paradas Locales' }
+          },
+          {
+            id: 'dropoff',
+            code: 'WAIT',
+            en: { label: 'Las Galeras & Remote Beaches (Drop-Off & Wait)', meta: 'Nadin waits where there is no cell signal', full: 'Private Tour: Las Galeras & Remote Beaches (Drop-Off & Wait)' },
+            es: { label: 'Las Galeras y Playas Remotas (Espera Incluida)', meta: 'Nadin te espera incluso sin señal', full: 'Tour Privado: Las Galeras y Playas Remotas (Servicio de Espera)' }
+          },
+          {
+            id: 'cayo',
+            code: 'BAY',
+            en: { label: 'Cayo Levantado & Samaná Bay Tour', meta: 'Private port transfer & bay itinerary', full: 'Private Tour: Cayo Levantado & Samaná Bay' },
+            es: { label: 'Cayo Levantado y Bahía de Samaná', meta: 'Traslado al puerto e itinerario privado', full: 'Tour Privado: Cayo Levantado y Bahía de Samaná' }
+          },
+          {
+            id: 'fullday',
+            code: 'DAY',
+            en: { label: 'Full-Day Custom Private Driver', meta: 'Your itinerary, beaches & restaurants', full: 'Full-Day Custom Private Driver in Samaná' },
+            es: { label: 'Chofer Privado por Día Completo', meta: 'Tu ruta, playas y restaurantes a tu ritmo', full: 'Chofer Privado por Día Completo en Samaná' }
+          },
+          {
+            id: 'coffee',
+            code: 'LOCAL',
+            en: { label: 'Coffee, Honey, Cocoa & Market Tour', meta: 'Authentic Samaná flavors & local life', full: 'Private Tour: Dominican Coffee, Honey, Cocoa & Markets' },
+            es: { label: 'Tour de Café, Miel, Cacao y Mercado', meta: 'Sabores auténticos de Samaná', full: 'Tour Privado: Café, Miel, Cacao Dominicano y Mercados' }
+          }
+        ]
+      };
+
+      /* Guests Options */
+      const PAX_OPTIONS = [
+        {
+          id: '1-2',
+          badge: '1–2',
+          en: { label: '1–2 Guests', meta: 'Couples & solo travelers · Private Sienna' },
+          es: { label: '1–2 Personas', meta: 'Parejas o viajeros solos · Sienna Privada' }
+        },
+        {
+          id: '3-4',
+          badge: '3–4',
+          en: { label: '3–4 Guests', meta: 'Families & friends · Extra luggage room' },
+          es: { label: '3–4 Personas', meta: 'Familias y amigos · Amplio maletero' }
+        },
+        {
+          id: '5-6',
+          badge: '5–6',
+          en: { label: '5–6 Guests', meta: 'Small group · Comfortable 3-row seating' },
+          es: { label: '5–6 Personas', meta: 'Grupo pequeño · Cómodas 3 filas' }
+        },
+        {
+          id: '7',
+          badge: 'MAX 7',
+          en: { label: 'Up to 7 Guests', meta: 'Full private Toyota Sienna cabin' },
+          es: { label: 'Hasta 7 Personas', meta: 'Cabina completa de Toyota Sienna privada' }
+        }
+      ];
+
+      /* 4-Angle Vehicle Gallery Data */
+      const VEHICLE_GALLERY = [
+        {
+          src: 'image-3.jpg',
+          en: { badge: 'Angle 01 / 04 · Side View', fallback: 'Side Profile', caption: 'Full side profile — clean dark grey private Toyota Sienna under Samaná palms.' },
+          es: { badge: 'Vista 01 / 04 · Lateral', fallback: 'Perfil Lateral', caption: 'Perfil completo — Toyota Sienna privada gris oscuro impecable bajo las palmas de Samaná.' }
+        },
+        {
+          src: 'image-14.jpg',
+          en: { badge: 'Angle 02 / 04 · Easy Entry', fallback: 'Open Sliding Door', caption: 'Wide sliding door entry — effortless boarding for families, children, and senior guests.' },
+          es: { badge: 'Vista 02 / 04 · Acceso Fácil', fallback: 'Puerta Corrediza Abierta', caption: 'Puerta corrediza amplia — acceso cómodo para familias, niños y adultos mayores.' }
+        },
+        {
+          src: 'image-1.jpg',
+          en: { badge: 'Angle 03 / 04 · Resort Pickup', fallback: 'Front Exterior', caption: 'Direct hotel & resort lobby pickups — punctual arrival right outside your door.' },
+          es: { badge: 'Vista 03 / 04 · Recogida en Resort', fallback: 'Vista Frontal', caption: 'Recogida directa en el lobby de tu hotel o villa — puntualidad garantizada.' }
+        },
+        {
+          src: 'image-2.jpg',
+          en: { badge: 'Angle 04 / 04 · Luggage Space', fallback: 'Rear Luggage Trunk', caption: 'Deep rear trunk capacity — plenty of room for full-size suitcases, strollers, and beach gear.' },
+          es: { badge: 'Vista 04 / 04 · Maletero Amplio', fallback: 'Maletero Trasero', caption: 'Gran capacidad trasera — espacio de sobra para maletas grandes y equipo de playa.' }
+        }
+      ];
+
+      /* Calendar Localization */
+      const CALENDAR_I18N = {
+        en: {
+          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+          shortMonths: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+          placeholder: 'Select date'
+        },
+        es: {
+          months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+          shortMonths: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+          weekdays: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'],
+          placeholder: 'Elegir fecha'
+        }
+      };
+
+      /* Complete Bilingual UI Dictionary */
+      const I18N = {
+        en: {
+          nav_host: 'Meet Nadin',
+          nav_experiences: 'Samaná Tours',
+          nav_vehicle: 'Private Sienna',
+          nav_airports: 'Airports',
+          nav_stories: 'Reviews (5.0★)',
+          nav_whatsapp: 'WhatsApp',
+
+          hero_pill: '5.0 · 93 Google Reviews · Open 24/7 ↗',
+          hero_headline: 'Explore Samaná with a Local <span class="italic font-normal text-amberGold">You Can Trust.</span>',
+          hero_subheadline: 'Private airport transfers from <strong class="text-white font-semibold">AZS, SDQ &amp; PUJ</strong> and flexible, self-paced Samaná day tours in Nadin\'s clean private Toyota Sienna. Better value than tour agencies—always on your schedule.',
+          hero_chip_1: 'Guaranteed Private Sienna',
+          hero_chip_2: 'Remote Beach Drop-Off & Wait',
+          hero_chip_3: 'English & Spanish',
+
+          planner_eyebrow: 'Direct WhatsApp Concierge',
+          planner_title: 'Plan Your Ride or Tour',
+          planner_live: '24/7 Nadin',
+          mode_airport: 'Airport Transfer',
+          mode_tour: 'Private Tour / Day',
+          field_route_airport: 'Select Airport Route',
+          field_route_tour: 'Select Private Experience',
+          field_pax: 'Guests',
+          field_date: 'Date (Optional)',
+          planner_cta: 'Check Price on WhatsApp',
+          planner_note: 'Direct message to Nadin · Fast response, zero agency markups',
+          cal_clear: 'Clear',
+          cal_today: 'Today',
+
+          host_badge: 'Samaná Native · 5.0 ★ Host',
+          host_eyebrow: 'Your Personal Driver & Local Insider',
+          host_title: 'More Than a Taxi—Your Trusted Friend in Samaná.',
+          host_p1: 'Born and raised in Samaná, Nadin gives travelers what big tour buses and random resort taxis never can: calm, careful driving, honest local rates, and total freedom to explore at your own pace.',
+          host_p2: 'Whether you need a punctual 2 AM airport pickup or a full week of beach trips, local market stops, and waterfall adventures, you deal directly with Nadin on WhatsApp from landing to departure.',
+          host_pillar_1_tag: 'Safety First',
+          host_pillar_1_title: 'Careful, Balanced Driving',
+          host_pillar_1_desc: 'Smooth, unhurried driving trusted by families & solo guests.',
+          host_pillar_2_tag: 'Direct Value',
+          host_pillar_2_title: 'Beats Tour Agencies',
+          host_pillar_2_desc: 'Private car tours for less than commercial group excursions.',
+          host_pillar_3_tag: 'Bilingual',
+          host_pillar_3_title: 'English & Spanish',
+          host_pillar_3_desc: 'Fast WhatsApp replies and effortless trip coordination.',
+          host_cta: 'Message Nadin Directly',
+          host_phone_note: 'WhatsApp & Phone: +1 (829) 717-2470',
+
+          exp_eyebrow: 'Photo-First Private Excursions',
+          exp_title: 'Private Samaná Tours, On Your Clock.',
+          exp_subtitle: 'Tap any Samaná experience below to plan a custom route with Nadin—no crowded schedules, no tourist traps, just real places and total flexibility.',
+          exp_badge: '<span class="w-2 h-2 rounded-full bg-amberGold"></span>100% Private Car &amp; Driver',
+          bento1_tag: 'Custom Multi-Stop Day',
+          bento1_title: 'Custom Samaná Day Tours',
+          bento1_desc: 'Salto El Limón waterfall, Cayo Levantado boat access, Las Terrenas beaches, and scenic viewpoints—tailored to your pace for less than commercial tour agencies.',
+          bento2_tag: '★ Signature Service · Zero Cell Signal?',
+          bento2_title: 'Remote Beach Drop-Off & Wait',
+          bento2_desc: 'Visiting secluded beaches with weak cell reception? Nadin drops you off, waits patiently until you finish swimming or dining, and drives you safely back to your hotel.',
+          bento2_cta: 'Book Drop-Off & Wait',
+          bento3_tag: 'Peninsula Escape',
+          bento3_title: 'Las Galeras & Hidden Coves',
+          bento3_desc: 'Effortless private rides to Playa Rincón, Playa Frontón access, Las Galeras, and Las Terrenas without worrying about mountain roads or parking.',
+          bento4_tag: 'Local Concierge & Markets',
+          bento4_title: 'Dominican Coffee, Honey, Cocoa & Local Stops',
+          bento4_desc: 'Taste real Samaná beyond resort walls—authentic organic coffee, honey, and cocoa farms, local restaurants, public markets, and quick supermarket runs.',
+          bento_cta: 'Plan This on WhatsApp',
+
+          veh_eyebrow: 'Your Private Vehicle',
+          veh_title: 'Guaranteed Private Toyota Sienna — Never a Shared Bus or Random Taxi.',
+          veh_cta: 'Reserve Nadin\'s Sienna',
+          veh_tab_0: 'Side View',
+          veh_tab_0_sub: 'Private Sienna Profile',
+          veh_tab_1: 'Easy Entry',
+          veh_tab_1_sub: 'Wide Sliding Door',
+          veh_tab_2: 'Resort Pickup',
+          veh_tab_2_sub: 'Lobby & Hotel Access',
+          veh_tab_3: 'Luggage Space',
+          veh_tab_3_sub: 'Deep Rear Trunk',
+          spec_1_title: 'Dual-Zone Cold A/C',
+          spec_1_sub: 'Front & rear vents',
+          spec_2_title: 'Tinted Privacy Glass',
+          spec_2_sub: 'Cool shade in tropical sun',
+          spec_3_title: 'Wide Sliding Entry',
+          spec_3_sub: 'Easy for families & seniors',
+          spec_4_title: 'Generous Luggage Room',
+          spec_4_sub: 'Fits airport bags & gear',
+
+          air_eyebrow: '24/7 Private Airport Transfers',
+          air_title: 'Door-to-Door Pickups Across the Dominican Republic.',
+          air_note: 'Nadin tracks your arrival and meets you outside the terminal—straight to your hotel or villa in Samaná, Las Terrenas, or Las Galeras.',
+          air_azs_time: '~45 min',
+          air_azs_title: 'Samaná El Catey International',
+          air_azs_desc: 'Fastest direct arrival to Samaná, Las Terrenas, and Las Galeras—step straight into cold A/C.',
+          air_sdq_time: '~2h 15m',
+          air_sdq_title: 'Santo Domingo Las Américas',
+          air_sdq_desc: 'Our most popular highway route—smooth, unhurried private drive with optional coffee or grocery stops.',
+          air_puj_time: '~3h 45m',
+          air_puj_title: 'Punta Cana International',
+          air_puj_desc: 'Private cross-island comfort in a spacious Sienna—no transfers, no waiting on shared shuttles.',
+          air_cta: 'Quote AZS on WhatsApp',
+          air_cta_sdq: 'Quote SDQ on WhatsApp',
+          air_cta_puj: 'Quote PUJ on WhatsApp',
+
+          stories_eyebrow: '5.0 ★ · 93 Google Reviews ↗',
+          stories_title: 'Why Guests Book Nadin for Their Entire Vacation.',
+          stories_link: 'Read All 93 Reviews on Google Maps ↗',
+          rev1_tag: 'Local Insider & Fair Value',
+          rev1_text: '"Nadin is warm, funny, and knows every hidden gem in Samaná. He took us to incredible local restaurants, public markets, and introduced us to authentic local treats—all at very reasonable prices."',
+          rev1_loc: 'Canada · Google Review',
+          rev2_tag: 'Safer & Better Than Agencies',
+          rev2_text: '"Careful, balanced driving that immediately put us at ease. He stopped for authentic Dominican coffee, honey, and cocoa along the way—and his private car tours cost less than the big tour agencies."',
+          rev2_loc: 'New York · Google Review',
+          rev3_tag: 'Drop-Off & Wait Service',
+          rev3_text: '"Super fast on WhatsApp every time we needed a pickup. When we visited remote beaches with no cell reception, Nadin dropped us off, waited until we were ready, and drove us straight back to our hotel."',
+          rev3_name: 'Verified Vacation Guest',
+          rev4_tag: 'Month-Long Repeat Guests',
+          rev4_text: '"We hired Nadin repeatedly over an entire month for Las Galeras, Las Terrenas, Cascada Limón, and back to Santo Domingo. Spacious, spotless vehicle, strong English, and true Samaná hospitality."',
+          rev4_name: 'Extended-Stay Samaná Guests',
+          rev_google: 'Google Review · 5.0 ★',
+          rev_verify: 'Google Maps ↗',
+
+          footer_about: 'Private airport transfers (AZS, SDQ, PUJ), custom Samaná excursions, and dedicated drop-off & wait beach service in a clean private Toyota Sienna.',
+          footer_hours: 'Open 24/7 (Monday–Sunday) · Direct WhatsApp Dispatch',
+          footer_wa_cta: 'WhatsApp Nadin →',
+          footer_maps_cta: 'Google Maps (5.0 ★) ↗',
+          footer_map_label: 'Samaná Base · Serving the Entire Peninsula',
+          footer_open_maps: 'Open Google Listing ↗',
+          footer_rights: 'All rights reserved.',
+          credit_prefix: 'Crafted by',
+
+          dock_sub: '24/7 Nadin',
+          dock_cta: 'WhatsApp Nadin'
+        },
+
+        es: {
+          nav_host: 'Conoce a Nadin',
+          nav_experiences: 'Tours en Samaná',
+          nav_vehicle: 'Sienna Privada',
+          nav_airports: 'Aeropuertos',
+          nav_stories: 'Reseñas (5.0★)',
+          nav_whatsapp: 'WhatsApp',
+
+          hero_pill: '5.0 · 93 Reseñas en Google · Abierto 24/7 ↗',
+          hero_headline: 'Explora Samaná con un Local <span class="italic font-normal text-amberGold">de Confianza.</span>',
+          hero_subheadline: 'Traslados privados desde <strong class="text-white font-semibold">AZS, SDQ y PUJ</strong> y tours flexibles por Samaná en la Toyota Sienna privada de Nadin. Mejor valor que las agencias—siempre a tu ritmo.',
+          hero_chip_1: 'Toyota Sienna 100% Privada',
+          hero_chip_2: 'Espera en Playas Remotas',
+          hero_chip_3: 'Español e Inglés',
+
+          planner_eyebrow: 'Concierge Directo por WhatsApp',
+          planner_title: 'Coordina Tu Traslado o Tour',
+          planner_live: 'Nadin 24/7',
+          mode_airport: 'Traslado Aeropuerto',
+          mode_tour: 'Tour Privado / Por Día',
+          field_route_airport: 'Selecciona Ruta de Aeropuerto',
+          field_route_tour: 'Selecciona Experiencia Privada',
+          field_pax: 'Personas',
+          field_date: 'Fecha (Opcional)',
+          planner_cta: 'Consultar Precio por WhatsApp',
+          planner_note: 'Mensaje directo a Nadin · Respuesta rápida, sin comisiones de agencias',
+          cal_clear: 'Limpiar',
+          cal_today: 'Hoy',
+
+          host_badge: 'Nativo de Samaná · Anfitrión 5.0 ★',
+          host_eyebrow: 'Tu Chofer Personal y Guía Local',
+          host_title: 'Más Que un Taxi—Tu Amigo de Confianza en Samaná.',
+          host_p1: 'Nacido y criado en Samaná, Nadin ofrece lo que los autobuses turísticos y taxis improvisados nunca pueden dar: manejo tranquilo y seguro, precios locales justos y libertad total para disfrutar a tu ritmo.',
+          host_p2: 'Desde una recogida puntual de madrugada en el aeropuerto hasta una semana completa de playas, mercados locales y cascadas, coordinas directamente con Nadin por WhatsApp de principio a fin.',
+          host_pillar_1_tag: 'Seguridad Primero',
+          host_pillar_1_title: 'Manejo Cuidadoso y Suave',
+          host_pillar_1_desc: 'Conducción equilibrada en la que confían familias y viajeros.',
+          host_pillar_2_tag: 'Valor Directo',
+          host_pillar_2_title: 'Mejor Que Las Agencias',
+          host_pillar_2_desc: 'Tours privados en carro por menos que excursiones grupales.',
+          host_pillar_3_tag: 'Bilingüe',
+          host_pillar_3_title: 'Español e Inglés',
+          host_pillar_3_desc: 'Respuestas rápidas por WhatsApp y coordinación sin estrés.',
+          host_cta: 'Escribir Directo a Nadin',
+          host_phone_note: 'WhatsApp y Teléfono: +1 (829) 717-2470',
+
+          exp_eyebrow: 'Excursiones Privadas en Samaná',
+          exp_title: 'Tours Privados por Samaná, a Tu Propio Ritmo.',
+          exp_subtitle: 'Toca cualquier experiencia para armar tu ruta con Nadin—sin horarios apresurados, sin trampas turísticas, solo lugares auténticos y total flexibilidad.',
+          exp_badge: '<span class="w-2 h-2 rounded-full bg-amberGold"></span>Vehículo y Chofer 100% Privado',
+          bento1_tag: 'Día Completo a Medida',
+          bento1_title: 'Tours Privados por Samaná',
+          bento1_desc: 'Cascada Salto El Limón, acceso a Cayo Levantado, playas de Las Terrenas y miradores—diseñados a tu ritmo y más accesibles que grandes agencias.',
+          bento2_tag: '★ Servicio Estrella · ¿Sin Señal Celular?',
+          bento2_title: 'Te Dejamos y Te Esperamos en Playas Remotas',
+          bento2_desc: '¿Visitas playas escondidas con poca cobertura? Nadin te lleva, espera con calma hasta que termines de disfrutar y te regresa seguro hasta tu hotel.',
+          bento2_cta: 'Reservar Servicio de Espera',
+          bento3_tag: 'Escapada por la Península',
+          bento3_title: 'Las Galeras y Calas Escondidas',
+          bento3_desc: 'Traslados cómodos a Playa Rincón, salida a Playa Frontón, Las Galeras y Las Terrenas sin preocuparte por caminos ni estacionamiento.',
+          bento4_tag: 'Concierge Local y Mercados',
+          bento4_title: 'Café Dominicano, Miel, Cacao y Paradas Locales',
+          bento4_desc: 'Descubre el verdadero Samaná fuera del hotel: paradas auténticas de café, miel y cacao, restaurantes locales, mercados públicos y compras rápidas.',
+          bento_cta: 'Coordinar por WhatsApp',
+
+          veh_eyebrow: 'Tu Vehículo Privado',
+          veh_title: 'Toyota Sienna Privada Garantizada — Nunca un Autobús Compartido.',
+          veh_cta: 'Reservar la Sienna de Nadin',
+          veh_tab_0: 'Vista Lateral',
+          veh_tab_0_sub: 'Perfil de la Sienna',
+          veh_tab_1: 'Acceso Fácil',
+          veh_tab_1_sub: 'Puerta Corrediza Amplia',
+          veh_tab_2: 'Recogida Resort',
+          veh_tab_2_sub: 'Acceso a Lobbies y Villas',
+          veh_tab_3: 'Maletero Amplio',
+          veh_tab_3_sub: 'Espacio para Equipaje',
+          spec_1_title: 'A/C Frío Doble Zona',
+          spec_1_sub: 'Aire delantero y trasero',
+          spec_2_title: 'Vidrios Tintados',
+          spec_2_sub: 'Frescura y privacidad total',
+          spec_3_title: 'Puerta Corrediza Amplia',
+          spec_3_sub: 'Cómoda para familias',
+          spec_4_title: 'Gran Maletero',
+          spec_4_sub: 'Ideal para maletas grandes',
+
+          air_eyebrow: 'Traslados Privados de Aeropuerto 24/7',
+          air_title: 'Recogidas Puerta a Puerta en Toda República Dominicana.',
+          air_note: 'Nadin monitorea tu llegada y te espera a la salida de la terminal—directo hasta tu hotel o villa en Samaná, Las Terrenas o Las Galeras.',
+          air_azs_time: '~45 min',
+          air_azs_title: 'Aeropuerto Samaná El Catey',
+          air_azs_desc: 'La llegada más rápida a Samaná, Las Terrenas y Las Galeras—sal directo hacia aire acondicionado frío.',
+          air_sdq_time: '~2h 15m',
+          air_sdq_title: 'Santo Domingo Las Américas',
+          air_sdq_desc: 'Nuestra ruta más solicitada—viaje privado tranquilo por autopista con paradas opcionales para café o supermercado.',
+          air_puj_time: '~3h 45m',
+          air_puj_title: 'Punta Cana Internacional',
+          air_puj_desc: 'Comodidad privada cruzando la isla en una Sienna espaciosa—sin transbordos ni esperas.',
+          air_cta: 'Cotizar AZS por WhatsApp',
+          air_cta_sdq: 'Cotizar SDQ por WhatsApp',
+          air_cta_puj: 'Cotizar PUJ por WhatsApp',
+
+          stories_eyebrow: '5.0 ★ · 93 Reseñas en Google ↗',
+          stories_title: 'Por Qué los Viajeros Reservan a Nadin Para Todas Sus Vacaciones.',
+          stories_link: 'Ver las 93 Reseñas en Google Maps ↗',
+          rev1_tag: 'Conocimiento Local y Buen Precio',
+          rev1_text: '"Nadin es cálido, divertido y conoce cada rincón de Samaná. Nos llevó a excelentes restaurantes locales, mercados públicos y nos mostró delicias locales, todo a precios muy razonables."',
+          rev1_loc: 'Canadá · Reseña de Google',
+          rev2_tag: 'Más Seguro y Mejor Que Agencias',
+          rev2_text: '"Manejo cuidadoso y equilibrado que nos dio total tranquilidad. Hizo paradas para probar café, miel y cacao dominicano auténtico, y sus tours privados cuestan menos que las grandes agencias."',
+          rev2_loc: 'Nueva York · Reseña de Google',
+          rev3_tag: 'Servicio de Espera en Playas',
+          rev3_text: '"Súper rápido por WhatsApp cada vez que lo necesitábamos. En playas remotas sin buena señal celular, Nadin nos dejó, esperó hasta que termináramos y nos llevó seguros de vuelta al hotel."',
+          rev3_name: 'Viajero Verificado',
+          rev4_tag: 'Clientes Frecuentes de 1 Mes',
+          rev4_text: '"Contratamos a Nadin varias veces durante un mes para Las Galeras, Las Terrenas, Cascada Limón y el regreso a Santo Domingo. Vehículo amplio e impecable, muy buen inglés y gran hospitalidad."',
+          rev4_name: 'Huéspedes de Estancia Larga',
+          rev_google: 'Reseña de Google · 5.0 ★',
+          rev_verify: 'Google Maps ↗',
+
+          footer_about: 'Traslados privados de aeropuerto (AZS, SDQ, PUJ), excursiones personalizadas por Samaná y servicio de espera en playas en Toyota Sienna privada.',
+          footer_hours: 'Abierto 24/7 (Lunes a Domingo) · Atención Directa por WhatsApp',
+          footer_wa_cta: 'Escribir a Nadin →',
+          footer_maps_cta: 'Google Maps (5.0 ★) ↗',
+          footer_map_label: 'Base en Samaná · Cubriendo Toda la Península',
+          footer_open_maps: 'Abrir Ficha de Google ↗',
+          footer_rights: 'Todos los derechos reservados.',
+          credit_prefix: 'Diseñado por',
+
+          dock_sub: 'Nadin 24/7',
+          dock_cta: 'WhatsApp Nadin'
+        }
+      };
+
+      /* Context-Aware Dual-Language WhatsApp Templates */
+      const WA_TEMPLATES = {
+        general: {
+          en: "Hello Nadin! I'd like to inquire about a private transfer or custom tour in Samaná.",
+          es: '¡Hola Nadin! Quisiera consultar por un traslado privado o tour personalizado en Samaná.'
+        },
+        host: {
+          en: "Hello Nadin! I saw your 5.0-star reviews and I'd love to coordinate private rides or tours during my trip to Samaná.",
+          es: '¡Hola Nadin! Vi tus reseñas de 5 estrellas y me gustaría coordinar traslados o tours privados durante mi viaje a Samaná.'
+        },
+        vehicle: {
+          en: "Hello Nadin! I'd like to check availability and rates to reserve your private Toyota Sienna in Samaná.",
+          es: '¡Hola Nadin! Quisiera consultar disponibilidad y tarifas para reservar tu Toyota Sienna privada en Samaná.'
+        },
+        airports: {
+          azs: {
+            en: "Hello Nadin! I'd like a quote for a private airport transfer:\n• Route: Samaná El Catey Airport (AZS) ↔ Samaná",
+            es: '¡Hola Nadin! Quisiera cotizar un traslado privado de aeropuerto:\n• Ruta: Aeropuerto Samaná El Catey (AZS) ↔ Samaná'
+          },
+          sdq: {
+            en: "Hello Nadin! I'd like a quote for a private airport transfer:\n• Route: Santo Domingo Las Américas Airport (SDQ) ↔ Samaná",
+            es: '¡Hola Nadin! Quisiera cotizar un traslado privado de aeropuerto:\n• Ruta: Aeropuerto Santo Domingo Las Américas (SDQ) ↔ Samaná'
+          },
+          puj: {
+            en: "Hello Nadin! I'd like a quote for a private airport transfer:\n• Route: Punta Cana International Airport (PUJ) ↔ Samaná",
+            es: '¡Hola Nadin! Quisiera cotizar un traslado privado de aeropuerto:\n• Ruta: Aeropuerto Internacional Punta Cana (PUJ) ↔ Samaná'
+          }
+        },
+        experiences: {
+          daytour: {
+            en: "Hello Nadin! I'd like to plan a Custom Samaná Day Tour (Salto El Limón, Cayo Levantado, Las Terrenas) with your private Sienna.",
+            es: '¡Hola Nadin! Quisiera coordinar un Tour Privado de Día Completo por Samaná (Salto El Limón, Cayo Levantado, Las Terrenas) en tu Sienna.'
+          },
+          dropoff: {
+            en: "Hello Nadin! I'm interested in your Remote Beach Drop-Off & Wait service in Samaná.",
+            es: '¡Hola Nadin! Me interesa tu servicio de traslado con espera incluida para playas remotas en Samaná.'
+          },
+          galeras: {
+            en: "Hello Nadin! I'd like to arrange a private ride to Las Galeras & hidden coves (Playa Rincón / Las Terrenas).",
+            es: '¡Hola Nadin! Quisiera coordinar un viaje privado a Las Galeras y calas escondidas (Playa Rincón / Las Terrenas).'
+          },
+          local: {
+            en: "Hello Nadin! I'd like to plan a local Samaná tour for authentic Dominican coffee, honey, cocoa, and local markets.",
+            es: '¡Hola Nadin! Quisiera coordinar un recorrido local por Samaná para probar café, miel, cacao dominicano y mercados locales.'
+          }
+        }
+      };
+
+      /* Storage & Auto-Language Detection */
+      function getStoredLang() {
+        try {
+          const val = window.localStorage.getItem(STORAGE_KEY);
+          return val === 'en' || val === 'es' ? val : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveStoredLang(lang) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, lang);
+        } catch (_) {}
+      }
+
+      function detectInitialLanguage() {
+        const saved = getStoredLang();
+        if (saved) return saved;
+
+        try {
+          const primary = (
+            (Array.isArray(navigator.languages) && navigator.languages.length > 0 && navigator.languages[0]) ||
+            navigator.language ||
+            ''
+          ).trim().toLowerCase();
+
+          if (primary) {
+            return primary.startsWith('es') ? 'es' : 'en';
+          }
+        } catch (_) {}
+
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (tz && SPANISH_TIMEZONES.has(tz)) return 'es';
+        } catch (_) {}
+
+        return 'en';
+      }
+
+      /* Silent Dual-Language WhatsApp Formatter */
+      function formatWhatsAppMessage(enText, esText, lang) {
+        if (lang === 'es') return esText;
+        return enText + '\n\n--- Traducción para Nadin ---\n' + esText;
+      }
+
+      function buildWaUrl(message) {
+        return WHATSAPP_BASE + '?text=' + encodeURIComponent(message);
+      }
+
+      function updateAllWhatsAppLinks(lang) {
+        document.querySelectorAll('[data-wa-type]').forEach(function (el) {
+          const type = el.getAttribute('data-wa-type');
+          const key = el.getAttribute('data-wa-key');
+          let pair = WA_TEMPLATES.general;
+
+          if (type === 'host') {
+            pair = WA_TEMPLATES.host;
+          } else if (type === 'vehicle') {
+            pair = WA_TEMPLATES.vehicle;
+          } else if (type === 'airport') {
+            pair = WA_TEMPLATES.airports[key] || WA_TEMPLATES.general;
+          } else if (type === 'experience') {
+            pair = WA_TEMPLATES.experiences[key] || WA_TEMPLATES.general;
+          }
+
+          el.setAttribute('href', buildWaUrl(formatWhatsAppMessage(pair.en, pair.es, lang)));
+        });
+      }
+
+      /* Local-Timezone Date Helpers */
+      function formatLocalizedDate(dateObj, lang) {
+        const cfg = CALENDAR_I18N[lang];
+        const m = cfg.shortMonths[dateObj.getMonth()];
+        const d = dateObj.getDate();
+        const y = dateObj.getFullYear();
+        return lang === 'es' ? d + ' ' + m + ' ' + y : m + ' ' + d + ', ' + y;
+      }
+
+      function formatLocalKey(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      /* Mode Switcher (Airport Transfer | Private Tour / Day) */
+      function setMode(mode) {
+        if (mode !== 'airport' && mode !== 'tour') return;
+        currentMode = mode;
+
+        const airportBtn = document.getElementById('mode-airport');
+        const tourBtn = document.getElementById('mode-tour');
+
+        if (mode === 'airport') {
+          airportBtn.className = 'px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center transition bg-emeraldDeep text-white shadow-sm';
+          tourBtn.className = 'px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center transition text-emeraldDeep/70 hover:text-emeraldDeep';
+        } else {
+          tourBtn.className = 'px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center transition bg-emeraldDeep text-white shadow-sm';
+          airportBtn.className = 'px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center transition text-emeraldDeep/70 hover:text-emeraldDeep';
+        }
+        airportBtn.setAttribute('aria-selected', String(mode === 'airport'));
+        tourBtn.setAttribute('aria-selected', String(mode === 'tour'));
+
+        renderRoutePicker();
+      }
+
+      /* Route / Experience Picker Renderer */
+      function renderRoutePicker() {
+        const options = MODE_OPTIONS[currentMode];
+        const selectedId = selectedItemByMode[currentMode];
+        const current = options.find(function (o) { return o.id === selectedId; }) || options[0];
+
+        const labelKey = currentMode === 'airport' ? 'field_route_airport' : 'field_route_tour';
+        const labelText = I18N[currentLang][labelKey];
+
+        const fieldLabel = document.getElementById('label-route');
+        const sheetTitle = document.getElementById('sheet-title-route');
+        if (fieldLabel) fieldLabel.textContent = labelText;
+        if (sheetTitle) sheetTitle.textContent = labelText;
+
+        document.getElementById('route-display-code').textContent = current.code;
+        document.getElementById('route-display-text').textContent = current[currentLang].label;
+
+        const container = document.getElementById('route-options');
+        container.innerHTML = options.map(function (opt) {
+          const isSelected = opt.id === current.id;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSelected + '" onclick="StudioMogli.selectRoute(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold ' + (isSelected ? 'bg-white border-amberGold shadow-sm' : 'bg-ivory-soft/60 border-ivory-border hover:bg-white hover:border-amberGold/60') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[50px] text-center px-2 py-1 rounded-lg bg-emeraldDeep text-amberGold text-[10px] font-bold tracking-wider shrink-0">' + opt.code + '</span>' +
+                '<span class="flex flex-col min-w-0">' +
+                  '<span class="text-sm font-semibold text-emeraldDeep leading-snug">' + opt[currentLang].label + '</span>' +
+                  '<span class="text-xs text-emeraldDeep/65 mt-0.5">' + opt[currentLang].meta + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-amberGold text-emeraldDeep-dark shrink-0 transition ' + (isSelected ? 'opacity-100 scale-100' : 'opacity-0 scale-75') + '" aria-hidden="true">' +
+                '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      /* Guests Picker Renderer */
+      function renderPaxPicker() {
+        const current = PAX_OPTIONS.find(function (o) { return o.id === selectedPax; }) || PAX_OPTIONS[0];
+        document.getElementById('pax-display-text').textContent = current[currentLang].label;
+
+        const container = document.getElementById('pax-options');
+        container.innerHTML = PAX_OPTIONS.map(function (opt) {
+          const isSelected = opt.id === current.id;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSelected + '" onclick="StudioMogli.selectPax(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold ' + (isSelected ? 'bg-white border-amberGold shadow-sm' : 'bg-ivory-soft/60 border-ivory-border hover:bg-white hover:border-amberGold/60') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[50px] text-center px-2 py-1 rounded-lg bg-emeraldDeep text-amberGold text-[10px] font-bold tracking-wider shrink-0">' + opt.badge + '</span>' +
+                '<span class="flex flex-col min-w-0">' +
+                  '<span class="text-sm font-semibold text-emeraldDeep leading-snug">' + opt[currentLang].label + '</span>' +
+                  '<span class="text-xs text-emeraldDeep/65 mt-0.5">' + opt[currentLang].meta + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-amberGold text-emeraldDeep-dark shrink-0 transition ' + (isSelected ? 'opacity-100 scale-100' : 'opacity-0 scale-75') + '" aria-hidden="true">' +
+                '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      /* Date Display & Local-Timezone Calendar Renderer */
+      function renderDateDisplay() {
+        const el = document.getElementById('date-display-text');
+        if (selectedDate) {
+          el.textContent = formatLocalizedDate(selectedDate, currentLang);
+          el.classList.remove('text-emeraldDeep/55', 'font-medium');
+          el.classList.add('text-emeraldDeep', 'font-semibold');
+        } else {
+          el.textContent = CALENDAR_I18N[currentLang].placeholder;
+          el.classList.remove('text-emeraldDeep', 'font-semibold');
+          el.classList.add('text-emeraldDeep/55', 'font-medium');
+        }
+      }
+
+      function renderCalendar() {
+        const cfg = CALENDAR_I18N[currentLang];
+        document.getElementById('cal-month-label').textContent = cfg.months[calViewMonth] + ' ' + calViewYear;
+
+        const isCurrentMonth = calViewYear === todayLocal.getFullYear() && calViewMonth === todayLocal.getMonth();
+        document.getElementById('cal-prev').disabled = isCurrentMonth;
+
+        document.getElementById('cal-weekdays').innerHTML = cfg.weekdays.map(function (w) {
+          return '<span class="text-center text-[11px] font-bold uppercase tracking-wider text-amberGold-rich py-1">' + w + '</span>';
+        }).join('');
+
+        const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        const selectedKey = selectedDate ? formatLocalKey(selectedDate) : null;
+        const todayKey = formatLocalKey(todayLocal);
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) {
+          html += '<span class="aspect-square"></span>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(calViewYear, calViewMonth, day);
+          const cellKey = formatLocalKey(cellDate);
+          const isPast = cellDate < todayLocal;
+          const isToday = cellKey === todayKey;
+          const isSelected = cellKey === selectedKey;
+
+          let cls = 'aspect-square rounded-xl text-sm font-semibold flex items-center justify-center border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold ';
+          if (isPast) {
+            cls += 'border-transparent text-emeraldDeep/25 cursor-not-allowed';
+          } else if (isSelected) {
+            cls += 'bg-emeraldDeep text-amberGold border-emeraldDeep shadow-md';
+          } else if (isToday) {
+            cls += 'border-amberGold bg-amberGold/15 text-amberGold-rich hover:bg-white';
+          } else {
+            cls += 'border-transparent text-emeraldDeep hover:bg-white hover:border-amberGold';
+          }
+
+          html +=
+            '<button type="button" class="' + cls + '"' +
+            (isPast ? ' disabled' : ' onclick="StudioMogli.selectCalendarDate(' + calViewYear + ',' + calViewMonth + ',' + day + ')"') +
+            ' aria-pressed="' + isSelected + '">' + day + '</button>';
+        }
+
+        document.getElementById('cal-days').innerHTML = html;
+      }
+
+      /* Interactive 4-Angle Vehicle Gallery */
+      function selectVehiclePhoto(index) {
+        const item = VEHICLE_GALLERY[index];
+        if (!item) return;
+        activeVehicleIndex = index;
+
+        const stageImg = document.getElementById('vehicle-stage-img');
+        const stageBadge = document.getElementById('vehicle-stage-badge');
+        const stageCaption = document.getElementById('vehicle-stage-caption');
+        const fallbackLabel = document.getElementById('vehicle-fallback-label');
+
+        if (stageImg) {
+          const fallbackEl = stageImg.parentElement.querySelector('.img-fallback');
+          if (fallbackEl) {
+            fallbackEl.classList.add('hidden');
+            fallbackEl.classList.remove('flex');
+          }
+          stageImg.style.opacity = '0.25';
+          stageImg.style.display = 'block';
+          stageImg.src = item.src;
+          window.requestAnimationFrame(function () {
+            stageImg.style.opacity = '1';
+          });
+        }
+
+        if (stageBadge) stageBadge.textContent = item[currentLang].badge;
+        if (stageCaption) stageCaption.textContent = item[currentLang].caption;
+        if (fallbackLabel) fallbackLabel.textContent = item[currentLang].fallback;
+
+        document.querySelectorAll('.veh-tab').forEach(function (btn, idx) {
+          const isActive = idx === index;
+          btn.setAttribute('aria-selected', String(isActive));
+          if (isActive) {
+            btn.className = 'veh-tab flex items-center gap-3 p-2.5 rounded-2xl border-2 border-amberGold bg-white shadow-sm text-left transition';
+          } else {
+            btn.className = 'veh-tab flex items-center gap-3 p-2.5 rounded-2xl border border-ivory-border bg-ivory-soft hover:bg-white text-left transition';
+          }
+        });
+      }
+
+      /* Graceful Image Fallback */
+      function handleImgError(imgEl) {
+        imgEl.style.opacity = '0';
+        const fallback = imgEl.parentElement && imgEl.parentElement.querySelector('.img-fallback');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      }
+
+      /* Root-Level Portal Open / Close Lifecycle */
+      function closeAllPickers(restoreFocus) {
+        const prev = activePicker;
+
+        ['route', 'pax', 'date'].forEach(function (name) {
+          const sheet = document.getElementById('sm-' + name + '-sheet');
+          const trigger = document.getElementById('trigger-' + name);
+          if (sheet) sheet.classList.remove('is-open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (backdrop) backdrop.classList.remove('is-open');
+
+        document.body.classList.remove('overflow-hidden');
+        activePicker = null;
+
+        if (restoreFocus && prev) {
+          const trigger = document.getElementById('trigger-' + prev);
+          if (trigger) trigger.focus();
+        }
+      }
+
+      function openPicker(name) {
+        if (activePicker === name) {
+          closeAllPickers(true);
+          return;
+        }
+
+        closeAllPickers(false);
+
+        const sheet = document.getElementById('sm-' + name + '-sheet');
+        const trigger = document.getElementById('trigger-' + name);
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (!sheet || !trigger || !backdrop) return;
+
+        if (name === 'date') {
+          if (selectedDate) {
+            calViewYear = selectedDate.getFullYear();
+            calViewMonth = selectedDate.getMonth();
+          } else {
+            calViewYear = todayLocal.getFullYear();
+            calViewMonth = todayLocal.getMonth();
+          }
+          renderCalendar();
+        }
+
+        backdrop.classList.add('is-open');
+        sheet.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+        activePicker = name;
+
+        window.requestAnimationFrame(function () {
+          const target = sheet.querySelector('[aria-selected="true"]') || sheet.querySelector('button:not([disabled])');
+          if (target) target.focus({ preventScroll: true });
+        });
+      }
+
+      function selectRoute(id) {
+        selectedItemByMode[currentMode] = id;
+        renderRoutePicker();
+        closeAllPickers(true);
+      }
+
+      function selectPax(id) {
+        selectedPax = id;
+        renderPaxPicker();
+        closeAllPickers(true);
+      }
+
+      function changeCalendarMonth(delta) {
+        const nextDate = new Date(calViewYear, calViewMonth + delta, 1);
+        const minMonth = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), 1);
+        if (nextDate < minMonth) return;
+        calViewYear = nextDate.getFullYear();
+        calViewMonth = nextDate.getMonth();
+        renderCalendar();
+      }
+
+      function selectCalendarDate(y, m, d) {
+        selectedDate = new Date(y, m, d);
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      function selectTodayDate() {
+        selectedDate = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), todayLocal.getDate());
+        calViewYear = todayLocal.getFullYear();
+        calViewMonth = todayLocal.getMonth();
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      function clearSelectedDate() {
+        selectedDate = null;
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      /* Instant Language Switcher */
+      function setLanguage(lang, persist) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        if (persist) saveStoredLang(lang);
+
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        const enBtn = document.getElementById('btn-lang-en');
+        const esBtn = document.getElementById('btn-lang-es');
+
+        if (lang === 'en') {
+          enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors bg-amberGold text-emeraldDeep-dark';
+          esBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors text-white/80 hover:text-white';
+        } else {
+          esBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors bg-amberGold text-emeraldDeep-dark';
+          enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors text-white/80 hover:text-white';
+        }
+        enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+        esBtn.setAttribute('aria-pressed', String(lang === 'es'));
+
+        renderRoutePicker();
+        renderPaxPicker();
+        renderDateDisplay();
+        renderCalendar();
+        selectVehiclePhoto(activeVehicleIndex);
+        updateAllWhatsAppLinks(lang);
+      }
+
+      /* Bootstrap */
+      function init() {
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        setLanguage(detectInitialLanguage(), false);
+
+        /* Quick Planner Form Submission */
+        const form = document.getElementById('quick-planner-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            closeAllPickers(false);
+
+            try {
+              const modeOptions = MODE_OPTIONS[currentMode];
+              const routeObj = modeOptions.find(function (o) { return o.id === selectedItemByMode[currentMode]; }) || modeOptions[0];
+              const paxObj = PAX_OPTIONS.find(function (o) { return o.id === selectedPax; }) || PAX_OPTIONS[0];
+
+              const enService = currentMode === 'airport' ? 'Private Airport Transfer' : 'Private Tour / Day Driver';
+              const esService = currentMode === 'airport' ? 'Traslado Privado de Aeropuerto' : 'Tour Privado / Chofer por Día';
+
+              const enDate = selectedDate ? '\n• Date: ' + formatLocalizedDate(selectedDate, 'en') : '';
+              const esDate = selectedDate ? '\n• Fecha: ' + formatLocalizedDate(selectedDate, 'es') : '';
+
+              const enText =
+                "Hello Nadin! I'd like to check availability & pricing:\n" +
+                '• Service: ' + enService + '\n' +
+                '• Route / Plan: ' + routeObj.en.full + '\n' +
+                '• Guests: ' + paxObj.en.label + enDate;
+
+              const esText =
+                '¡Hola Nadin! Quisiera consultar disponibilidad y precio:\n' +
+                '• Servicio: ' + esService + '\n' +
+                '• Ruta / Plan: ' + routeObj.es.full + '\n' +
+                '• Personas: ' + paxObj.es.label + esDate;
+
+              window.open(buildWaUrl(formatWhatsAppMessage(enText, esText, currentLang)), '_blank', 'noopener,noreferrer');
+            } catch (_) {
+              const fallback = formatWhatsAppMessage(WA_TEMPLATES.general.en, WA_TEMPLATES.general.es, currentLang);
+              window.open(buildWaUrl(fallback), '_blank', 'noopener,noreferrer');
+            }
+          });
+        }
+
+        /* Backdrop Close */
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            closeAllPickers(true);
+          });
+        }
+
+        /* Keyboard Escape & Arrow Navigation */
+        document.addEventListener('keydown', function (e) {
+          if (!activePicker) return;
+
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeAllPickers(true);
+            return;
+          }
+
+          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (activePicker === 'route' || activePicker === 'pax')) {
+            const list = document.getElementById(activePicker + '-options');
+            if (!list) return;
+            const opts = Array.from(list.querySelectorAll('[role="option"]'));
+            if (!opts.length) return;
+            e.preventDefault();
+            const idx = opts.indexOf(document.activeElement);
+            const nextIdx = e.key === 'ArrowDown'
+              ? (idx + 1) % opts.length
+              : (idx - 1 + opts.length) % opts.length;
+            opts[nextIdx].focus();
+          }
+        });
+
+        /* Media Protection Shield */
+        document.querySelectorAll('[data-media-guard]').forEach(function (el) {
+          el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        });
+
+        /* Scroll Reveal */
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+          );
+          revealEls.forEach(function (el) { observer.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+
+      return {
+        setLanguage: setLanguage,
+        setMode: setMode,
+        openPicker: openPicker,
+        closeAllPickers: function () { closeAllPickers(true); },
+        selectRoute: selectRoute,
+        selectPax: selectPax,
+        changeCalendarMonth: changeCalendarMonth,
+        selectCalendarDate: selectCalendarDate,
+        selectTodayDate: selectTodayDate,
+        clearSelectedDate: clearSelectedDate,
+        selectVehiclePhoto: selectVehiclePhoto,
+        handleImgError: handleImgError
+      };
+    })();
+  </script>
+</body>
+</html>
